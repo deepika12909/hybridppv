@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid PPV Prediction System</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, #e3eafc, #ffffff);
+            padding: 40px 0;
+        }
+
+        .navbar {
+            width: 100%;
+            background: #1e3a8a;
+            padding: 14px 0;
+            color: white;
+            font-size: 20px;
+            text-align: center;
+            letter-spacing: 1px;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 35px auto;
+            background: white;
+            padding: 32px 40px;
+            border-radius: 18px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 30px;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 6px;
+        }
+
+        h3 {
+            text-align: center;
+            font-size: 15px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 26px;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        input[type=number] {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-size: 14px;
+        }
+
+        .btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            background: #1d4ed8;
+            color: white;
+        }
+
+        .btn:hover { background: #1e40af; }
+
+        .result-box {
+            margin-top: 22px;
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .safe { background: #dcfce7; border-left: 8px solid #16a34a; }
+        .ok { background: #dbeafe; border-left: 8px solid #0284c7; }
+        .warning { background: #fef3c7; border-left: 8px solid #c2410c; }
+        .danger { background: #fee2e2; border-left: 8px solid #dc2626; }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAV BAR -->
+<div class="navbar">PPV Hybrid AI-Based Prediction System</div>
+
+<div class="container">
+    <h1>Blast PPV Prediction</h1>
+    <h3>AI Enabled Vibration Monitoring for Mining & Construction Safety</h3>
+
+    <form method="post">
+        <div class="field">
+            <label>Burden (m)</label>
+            <input type="number" name="burden" step="0.01" required>
+        </div>
+
+        <div class="field">
+            <label>Stemming (m)</label>
+            <input type="number" name="stemming" step="0.01" required>
+        </div>
+
+        <div class="field">
+            <label>Spacing (m)</label>
+            <input type="number" name="spacing" step="0.01" required>
+        </div>
+
+        <div class="field">
+            <label>Hole (Nos)</label>
+            <input type="number" name="hole_nos" step="1" required>
+        </div>
+
+        <div class="field">
+            <label>Explosive (kg)</label>
+            <input type="number" name="explosive" step="0.01" required>
+        </div>
+
+        <div class="field">
+            <label>Total Drill (RMT)</label>
+            <input type="number" name="total_drill" step="0.01" required>
+        </div>
+
+        <div class="field">
+            <label>Seis. Dist. (m)</label>
+            <input type="number" name="seis_dist" step="0.01" required>
+        </div>
+
+        <button class="btn">Predict PPV</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result-box {{ category_tag }}">
+        <h3>Predicted PPV Value: <b>{{ prediction }} mm/s</b></h3>
+        <p><b>Status:</b> {{ category_name }}</p>
+        <p>{{ category_text }}</p>
+    </div>
+    {% endif %}
+</div>
+
+<footer>
+    Developed by <b>M. Deepika Rajeswari & R. Gnanadivya</b> | AI & Data Science | SVECW
+</footer>
+
+</body>
+</html>
